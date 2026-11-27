@@ -21,7 +21,7 @@ ENV PATH=/root/.local/bin:$PATH
 
 RUN apt-get clean && apt-get -y update && \
     apt-get -y install --no-install-recommends \
-    ttf-bitstream-vera fonts-liberation && \
+    ttf-bitstream-vera fonts-liberation tini && \
     rm -rf /var/lib/apt/lists/*
 
 # install debug tools for testing environment
@@ -40,4 +40,6 @@ WORKDIR /app
 RUN chmod +x ./start.sh
 
 VOLUME /data
+
+ENTRYPOINT ["/bin/tini", "--"]
 CMD ["./start.sh"]
